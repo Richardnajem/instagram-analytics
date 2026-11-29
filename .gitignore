@@ -24,3 +24,6 @@ __pycache__/
 # Pre-rewrite copies of SMALLWORLD_EVENTS.xlsx made by add_progress_index.py (6 MB each)
 .freebuff/*.xlsx
 
+
+# Client workbook used for local analysis
+/SMALLWORLD_EVENTS.xlsx
