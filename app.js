@@ -397,15 +397,20 @@ class InstagramAnalytics {
     }
 
     readVersion() {
+        // Both the footer and the start-up splash show the version. Read it from
+        // package.json every launch: a hand-typed label goes stale the moment the
+        // patch number moves (it did — the splash still said v1.2.0 at 1.2.3).
         const el = document.getElementById('appVersion');
-        if (!el) return;
+        const splash = document.getElementById('introVersion');
+        if (!el && !splash) return;
+        let label = 'v—'; // unknown, never a version we did not read
         try {
             const p = require('path');
             const pkg = require(p.join(__dirname, 'package.json'));
-            el.textContent = `v${pkg.version || '1.1.6'}`;
-        } catch {
-            el.textContent = 'v1.1.6';
-        }
+            if (pkg.version) label = `v${pkg.version}`;
+        } catch { /* browser: web-preview.js supplies the real one */ }
+        if (el) el.textContent = label;
+        if (splash) splash.textContent = label;
     }
 
     /* ═══════════════════════════════════════════════

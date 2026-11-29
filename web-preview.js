@@ -378,6 +378,8 @@
                 if (meta && meta.version) {
                     var el = document.getElementById('appVersion');
                     if (el) el.textContent = 'v' + meta.version;
+                    var splash = document.getElementById('introVersion');
+                    if (splash) splash.textContent = 'v' + meta.version;
                 }
             };
             if (loaded) return finish();

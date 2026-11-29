@@ -4744,3 +4744,107 @@ html.swa-app-fullscreen #titlebar { display: none; }
     .pinv-strength { grid-template-columns: 1fr; }
     .pinv-hero-side { align-items: flex-start; }
 }
+
+/* ══════════════════════════════════════════════════════
+   PHONE / NARROW LAYOUT
+   The shell is a desktop app: a hover-expanding icon rail, and a touch
+   screen has no hover. Below 900px the rail becomes a fixed bottom tab
+   bar and the content takes the full width instead of a ~220px column.
+══════════════════════════════════════════════════════ */
+@media (max-width: 900px) {
+    #app-shell {
+        flex-direction: column;
+        height: 100dvh;
+        padding-bottom: calc(64px + env(safe-area-inset-bottom, 0px));
+    }
+
+    .sidebar,
+    .sidebar:hover {
+        position: fixed;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        top: auto;
+        width: 100%;
+        min-height: 0;
+        height: calc(60px + env(safe-area-inset-bottom, 0px));
+        padding: 0 4px env(safe-area-inset-bottom, 0px);
+        flex-direction: row;
+        align-items: center;
+        border-right: 0;
+        border-top: 1px solid var(--navy-border);
+        box-shadow: 0 -6px 24px rgba(0, 0, 0, .35);
+        z-index: 300;
+        overflow-x: auto;
+        overflow-y: hidden;
+    }
+
+    .sidebar-logo,
+    .sidebar-footer { display: none; }
+
+    .sidebar-nav {
+        flex-direction: row;
+        gap: 2px;
+        padding: 0;
+        overflow-x: auto;
+        overflow-y: hidden;
+    }
+
+    .nav-item {
+        flex-direction: column;
+        justify-content: center;
+        gap: 1px;
+        padding: 6px 8px;
+        min-width: 58px;
+    }
+
+    .nav-item.active { box-shadow: inset 0 -2px 0 var(--violet); }
+
+    .nav-icon { font-size: 1.05rem; width: auto; }
+
+    /* Labels are hover-revealed on desktop; on touch they are the only cue. */
+    .nav-label,
+    .sidebar:hover .nav-label {
+        opacity: 1;
+        font-size: .62rem;
+        line-height: 1.1;
+        white-space: nowrap;
+    }
+
+    .main-content { padding: 1rem 1rem 1.5rem; }
+
+    /* The username row is platform selector + "@" + input + Scan button side
+       by side, which leaves the input ~60px wide on a phone. Let it wrap so
+       the input keeps a readable width and the scan button gets its own row. */
+    .search-bar-wrap { padding: 1rem; }
+    .search-bar-inner { flex-wrap: wrap; row-gap: 8px; }
+    .search-input { flex: 1 1 120px; min-width: 0; }
+    .search-bar-inner .btn { flex: 1 1 100%; justify-content: center; }
+
+    /* Chart canvases are drawn at a fixed pixel width (the radar is 440px).
+       Without this the content column becomes 498px wide and the whole
+       dashboard can be dragged sideways, which leaves text clipped at the
+       left edge. Let them shrink to the column instead; the inline size
+       Chart.js writes is why !important is needed. */
+    .main-content canvas { max-width: 100% !important; height: auto !important; }
+
+    /* Toasts are content-box: 320px of text plus 40px of padding and the
+       border made a 364px box, and pinned 16px from the right its left edge
+       fell off a 375px screen. Span the space between the edges instead
+       (left + right, no max-content width) and let long messages wrap, so the
+       box stays inside both edges and the text is never clipped. */
+    .toast-container {
+        left: 12px;
+        right: 12px;
+        max-width: none;
+    }
+
+    .toast {
+        box-sizing: border-box;
+        width: 100%;
+        max-width: 100%;
+        min-width: 0;
+        overflow-wrap: anywhere;
+        word-break: break-word;
+    }
+}
