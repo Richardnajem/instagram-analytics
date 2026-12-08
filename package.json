@@ -1,6 +1,6 @@
 {
   "name": "swa-small-world-analytics",
-  "version": "1.2.3",
+  "version": "1.2.4",
   "description": "SWA - Small World Analytics for Instagram Insights",
   "main": "main.js",
   "scripts": {

@@ -148,6 +148,8 @@ delete it when convenient.
 
 ## Release rule (mandatory)
 
+`release.bat` in this folder runs these steps for you (`--help` lists the flags: `--yes`, `--build-only`, `--no-deploy`, `--check`).
+
 1. **Verify** - `npm test`, plus `npm run test:boot` when the Electron window changed.
 2. **Bump + EXE in one step** - `npm run dist` (patch), `dist:minor` or `dist:major`.
    Each runs `npm version <kind> --no-git-tag-version` then `electron-builder`.
