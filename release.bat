@@ -2,6 +2,9 @@
 REM ===========================================================================
 REM  SWA - Small World Analytics - release
 REM  verify -> bump + Electron package (npm run dist) -> web preview (Vercel)
+REM  The installer lands in dist\ (package.json build.directories.output), so the
+REM  release uploads from dist\ - uploading from release\ shipped nothing, which
+REM  is why v1.2.4 went out with no assets.
 REM    -> commit + push (+ tag)
 REM
 REM  Usage:  release.bat [--yes] [--build-only] [--no-deploy] [--check]
@@ -51,7 +54,7 @@ if errorlevel 1 goto :fail
 
 if "%CHECK%"=="1" (
   echo [check] scripts present: test, dist, build:web, deploy:web
-  echo [check] outputs: release\*.exe and web\ uploaded as-is
+  echo [check] outputs: dist\*.exe - electron-builder's directories.output - and web\ uploaded as-is
   echo [check] Vercel needs a one-time  npx vercel login.
   echo [check] nothing was built, committed, pushed or deployed.
   goto :built
@@ -62,12 +65,20 @@ call npm test
 if errorlevel 1 goto :fail
 
 echo.
-echo [2/5] Electron package (npm run dist bumps the version)
 REM Empty the artifact folder first: the release must carry this build only.
-if exist "release\*.exe" del /q "release\*.exe"
-if exist "release\*.blockmap" del /q "release\*.blockmap"
-if exist "release\latest.yml" del /q "release\latest.yml"
-call npm run dist
+if exist "dist\*.exe" del /q "dist\*.exe"
+if exist "dist\*.blockmap" del /q "dist\*.blockmap"
+if exist "dist\latest.yml" del /q "dist\latest.yml"
+if "%BUILDONLY%"=="1" (
+  REM --build-only means "do not bump": package the current version directly.
+  REM `npm run dist` bumps the patch first, which would leave a version on disk
+  REM that no commit or release accounts for.
+  echo [2/5] Electron package (build only - no version bump)
+  call npx electron-builder
+) else (
+  echo [2/5] Electron package (npm run dist bumps the version)
+  call npm run dist
+)
 if errorlevel 1 goto :fail
 for /f "usebackq delims=" %%v in (`node -p "require('./package.json').version"`) do set "VER=%%v"
 echo      now at %VER%
@@ -115,14 +126,14 @@ echo.
 echo     GitHub release v%VER% - uploading build artifacts
 gh release view "v%VER%" >nul 2>nul || gh release create "v%VER%" --target %BRANCH% --title "%NAME% %VER%" --generate-notes
 if errorlevel 1 goto :fail
-for %%f in (release\*.exe) do (
+for %%f in (dist\*.exe) do (
   echo        uploading %%~nxf
   gh release upload "v%VER%" "%%f" --clobber
   if errorlevel 1 goto :fail
 )
-if exist "release\latest.yml" (
+if exist "dist\latest.yml" (
   echo        uploading latest.yml
-  gh release upload "v%VER%" "release\latest.yml" --clobber
+  gh release upload "v%VER%" "dist\latest.yml" --clobber
   if errorlevel 1 goto :fail
 )
 echo      release: https://github.com/Richardnajem/instagram-analytics/releases/tag/v%VER%
