@@ -141,10 +141,8 @@ python add_progress_index.py SMALLWORLD_EVENTS.xlsx  # rebuilds the workbook's "
 
 ## Known hazard
 
-`dist_new/` is a **stale extracted build (v1.1.6)** whose `extracted_app/app.js`
-still contains the old `Math.random`-based metric code. It is not loaded by the
-app and is untracked, but running it would show fabricated values. Do not use it;
-delete it when convenient.
+The old `dist_new/` build (v1.1.6, with the `Math.random` metric code) was removed.
+No stale build is in this folder any more.
 
 ## Release rule (mandatory)
 
