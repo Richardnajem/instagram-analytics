@@ -139,11 +139,6 @@ npm run gen:inventory # rewrites SmallWorld-Project-Inventory.xlsx from project-
 python add_progress_index.py SMALLWORLD_EVENTS.xlsx  # rebuilds the workbook's "0 Progress Index" page from its own figures
 ```
 
-## Known hazard
-
-The old `dist_new/` build (v1.1.6, with the `Math.random` metric code) was removed.
-No stale build is in this folder any more.
-
 ## Release rule (mandatory)
 
 `release.bat` in this folder runs these steps for you (`--help` lists the flags: `--yes`, `--build-only`, `--no-deploy`, `--check`).
